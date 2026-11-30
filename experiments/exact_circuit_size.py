@@ -52,20 +52,30 @@ def search(nodes, size, limit):
                 nodes.pop()
 
 
-if __name__ == "__main__":
+def compute():
+    """Fill `best` for all 2^(2^N) functions and return it."""
     for limit in range(1, 6):
         search(list(INPUTS), 0, limit)
         if len(best) == 1 << (1 << N):
             break
+    return best
+
+
+def majority():
+    maj = 0
+    for row in range(1 << N):
+        if bin(row).count("1") * 2 > N:
+            maj |= 1 << row
+    return maj
+
+
+if __name__ == "__main__":
+    compute()
     dist = Counter(best.values())
     print(f"functions on {N} inputs: {len(best)} of {1 << (1 << N)}")
     for s in sorted(dist):
         print(f"  size {s}: {dist[s]:>3} functions")
     hardest = [t for t, s in best.items() if s == max(dist)]
     print("hardest truth tables:", [format(t, "08b") for t in hardest])
-    maj = 0
-    for row in range(8):
-        if bin(row).count("1") >= 2:
-            maj |= 1 << row
     par = INPUTS[0] ^ INPUTS[1] ^ INPUTS[2]
-    print("MAJ3 size:", best[maj], "| PARITY3 size:", best[par])
+    print("MAJ3 size:", best[majority()], "| PARITY3 size:", best[par])

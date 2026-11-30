@@ -158,8 +158,10 @@ then strengthen the theory step by step.
 1. These theories are vastly weaker than ZFC, or even Peano arithmetic.
    Ordinary mathematics uses much more.
 2. Gödel's second incompleteness theorem means ZFC can never prove "P vs NP
-   is independent of ZFC" (see the earlier discussion). A proof would have
-   to come from a strictly stronger theory.
+   is independent of ZFC." Independence implies ZFC is consistent, so such a
+   proof inside ZFC would be ZFC proving its own consistency, which Gödel
+   rules out (unless ZFC is inconsistent). A proof would have to come from a
+   strictly stronger theory.
 3. The results are conditional on cryptographic assumptions that are
    themselves unproven, and that would in fact *imply* P ≠ NP.
 
